@@ -11,7 +11,8 @@ import info.isaksson.erland.sampletracker.repository.ProjectRepository;
 import info.isaksson.erland.sampletracker.repository.TaskRepository;
 import info.isaksson.erland.sampletracker.repository.UserRepository;
 import org.springframework.stereotype.Service;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.Comparator;
 import java.util.List;
 
@@ -28,19 +29,22 @@ public class TaskService {
         this.userRepository = userRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<Task> findAll() {
         return listAll(null);
     }
 
+    @Transactional(readOnly = true)
     public List<Task> listAll(Long projectId) {
-        List<Task> tasks = projectId == null ? taskRepository.findAll() : taskRepository.findByProjectId(projectId);
+        List<Task> tasks = projectId == null ? taskRepository.findAllBy() : taskRepository.findByProjectId(projectId);
         return tasks.stream()
                 .sorted(Comparator.comparing(Task::getTitle, String.CASE_INSENSITIVE_ORDER))
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public Task getById(Long id) {
-        return taskRepository.findById(id)
+        return taskRepository.findDetailedById(id)
                 .orElseThrow(() -> new ApiNotFoundException("Task %d was not found".formatted(id)));
     }
 
@@ -48,19 +52,22 @@ public class TaskService {
     public Task create(TaskRequest request) {
         Task task = new Task();
         apply(task, request);
-        taskRepository.save(task);
-        return task;
+        Task saved = taskRepository.save(task);
+        return taskRepository.findDetailedById(saved.getId()).orElse(saved);
     }
 
     @Transactional
     public Task update(Long id, TaskRequest request) {
-        Task task = getById(id);
+        Task task = taskRepository.findById(id)
+                .orElseThrow(() -> new ApiNotFoundException("Task %d was not found".formatted(id)));
         apply(task, request);
-        return task;
+        taskRepository.save(task);
+        return taskRepository.findDetailedById(id)
+                .orElseThrow(() -> new ApiNotFoundException("Task %d was not found".formatted(id)));
     }
 
     private void apply(Task task, TaskRequest request) {
-        Project project = projectRepository.findById(request.projectId())
+        Project project = projectRepository.findDetailedById(request.projectId())
                 .orElseThrow(() -> new ApiNotFoundException("Project %d was not found".formatted(request.projectId())));
         User assignee = null;
         if (request.assigneeId() != null) {

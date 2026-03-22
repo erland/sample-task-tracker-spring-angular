@@ -5,7 +5,8 @@ import info.isaksson.erland.sampletracker.api.error.ApiConflictException;
 import info.isaksson.erland.sampletracker.domain.Label;
 import info.isaksson.erland.sampletracker.repository.LabelRepository;
 import org.springframework.stereotype.Service;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -17,8 +18,9 @@ public class LabelService {
         this.labelRepository = labelRepository;
     }
 
-    public List<Label> findAll() {
-        return labelRepository.findAll().stream()
+    @Transactional(readOnly = true)
+    public List<Label> listAll() {
+        return labelRepository.findAllBy().stream()
                 .sorted((left, right) -> left.getName().compareToIgnoreCase(right.getName()))
                 .toList();
     }
@@ -31,7 +33,6 @@ public class LabelService {
         Label label = new Label();
         label.setName(name);
         label.setColorReference(ValidationSupport.normalizeOptional(request.colorReference()));
-        labelRepository.save(label);
-        return label;
+        return labelRepository.save(label);
     }
 }

@@ -6,7 +6,8 @@ import info.isaksson.erland.sampletracker.api.error.ApiNotFoundException;
 import info.isaksson.erland.sampletracker.domain.Team;
 import info.isaksson.erland.sampletracker.repository.TeamRepository;
 import org.springframework.stereotype.Service;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -18,14 +19,16 @@ public class TeamService {
         this.teamRepository = teamRepository;
     }
 
-    public List<Team> findAll() {
-        return teamRepository.findAll().stream()
+    @Transactional(readOnly = true)
+    public List<Team> listAll() {
+        return teamRepository.findAllBy().stream()
                 .sorted((left, right) -> left.getName().compareToIgnoreCase(right.getName()))
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public Team getById(Long id) {
-        return teamRepository.findById(id)
+        return teamRepository.findDetailedById(id)
                 .orElseThrow(() -> new ApiNotFoundException("Team %d was not found".formatted(id)));
     }
 
@@ -36,18 +39,19 @@ public class TeamService {
         ensureUnique(null, name, code);
         Team team = new Team();
         apply(team, request, name, code);
-        teamRepository.save(team);
-        return team;
+        return teamRepository.save(team);
     }
 
     @Transactional
     public Team update(Long id, TeamRequest request) {
-        Team team = getById(id);
+        Team team = teamRepository.findById(id)
+                .orElseThrow(() -> new ApiNotFoundException("Team %d was not found".formatted(id)));
         String name = ValidationSupport.normalizeRequired(request.name(), "Team name");
         String code = ValidationSupport.normalizeUpper(request.code(), "Team code");
         ensureUnique(id, name, code);
         apply(team, request, name, code);
-        return team;
+        teamRepository.save(team);
+        return getById(id);
     }
 
     private void apply(Team team, TeamRequest request, String normalizedName, String normalizedCode) {

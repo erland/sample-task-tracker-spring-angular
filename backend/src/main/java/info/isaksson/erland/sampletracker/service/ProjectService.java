@@ -13,7 +13,8 @@ import info.isaksson.erland.sampletracker.repository.ProjectRepository;
 import info.isaksson.erland.sampletracker.repository.TeamRepository;
 import info.isaksson.erland.sampletracker.repository.UserRepository;
 import org.springframework.stereotype.Service;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Set;
 
@@ -30,14 +31,16 @@ public class ProjectService {
         this.userRepository = userRepository;
     }
 
-    public List<Project> findAll() {
-        return projectRepository.findAll().stream()
+    @Transactional(readOnly = true)
+    public List<Project> listAll() {
+        return projectRepository.findAllBy().stream()
                 .sorted((left, right) -> left.getName().compareToIgnoreCase(right.getName()))
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public Project getById(Long id) {
-        return projectRepository.findById(id)
+        return projectRepository.findDetailedById(id)
                 .orElseThrow(() -> new ApiNotFoundException("Project %d was not found".formatted(id)));
     }
 
@@ -47,17 +50,20 @@ public class ProjectService {
         ensureUnique(null, projectKey);
         Project project = new Project();
         apply(project, request, projectKey);
-        projectRepository.save(project);
-        return project;
+        Project saved = projectRepository.save(project);
+        return projectRepository.findDetailedById(saved.getId()).orElse(saved);
     }
 
     @Transactional
     public Project update(Long id, ProjectRequest request) {
-        Project project = getById(id);
+        Project project = projectRepository.findById(id)
+                .orElseThrow(() -> new ApiNotFoundException("Project %d was not found".formatted(id)));
         String projectKey = ValidationSupport.normalizeUpper(request.projectKey(), "Project key");
         ensureUnique(id, projectKey);
         apply(project, request, projectKey);
-        return project;
+        projectRepository.save(project);
+        return projectRepository.findDetailedById(id)
+                .orElseThrow(() -> new ApiNotFoundException("Project %d was not found".formatted(id)));
     }
 
     private void apply(Project project, ProjectRequest request, String normalizedProjectKey) {

@@ -18,7 +18,8 @@ import info.isaksson.erland.sampletracker.repository.CommentRepository;
 import info.isaksson.erland.sampletracker.repository.LabelRepository;
 import info.isaksson.erland.sampletracker.repository.TaskDependencyRepository;
 import org.springframework.stereotype.Service;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.Comparator;
 import java.util.List;
 
@@ -48,6 +49,7 @@ public class TaskCollaborationService {
         this.taskDependencyRepository = taskDependencyRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<Label> listLabels(Long taskId) {
         return taskService.getById(taskId).getLabels().stream()
                 .sorted(Comparator.comparing(Label::getName, String.CASE_INSENSITIVE_ORDER))
@@ -79,6 +81,7 @@ public class TaskCollaborationService {
         label.getTasks().remove(task);
     }
 
+    @Transactional(readOnly = true)
     public List<Comment> listComments(Long taskId) {
         return taskService.getById(taskId).getComments().stream()
                 .sorted(Comparator.comparing(Comment::getCreatedAt))
@@ -100,6 +103,7 @@ public class TaskCollaborationService {
         return comment;
     }
 
+    @Transactional(readOnly = true)
     public List<Attachment> listAttachments(Long taskId) {
         return taskService.getById(taskId).getAttachments().stream()
                 .sorted(Comparator.comparing(Attachment::getUploadedAt))
@@ -123,6 +127,7 @@ public class TaskCollaborationService {
         return attachment;
     }
 
+    @Transactional(readOnly = true)
     public List<TaskDependency> listDependencies(Long taskId) {
         return taskService.getById(taskId).getPrerequisites().stream()
                 .sorted(Comparator.comparing(dependency -> dependency.getPredecessorTask().getTitle(), String.CASE_INSENSITIVE_ORDER))

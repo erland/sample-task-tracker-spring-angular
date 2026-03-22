@@ -10,7 +10,8 @@ import info.isaksson.erland.sampletracker.domain.UserProfile;
 import info.isaksson.erland.sampletracker.repository.TeamRepository;
 import info.isaksson.erland.sampletracker.repository.UserRepository;
 import org.springframework.stereotype.Service;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 
 @Service
@@ -24,14 +25,16 @@ public class UserService {
         this.teamRepository = teamRepository;
     }
 
-    public List<User> findAll() {
-        return userRepository.findAll().stream()
+    @Transactional(readOnly = true)
+    public List<User> listAll() {
+        return userRepository.findAllBy().stream()
                 .sorted((left, right) -> left.getDisplayName().compareToIgnoreCase(right.getDisplayName()))
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public User getById(Long id) {
-        return userRepository.findById(id)
+        return userRepository.findDetailedById(id)
                 .orElseThrow(() -> new ApiNotFoundException("User %d was not found".formatted(id)));
     }
 
@@ -42,18 +45,21 @@ public class UserService {
         ensureUnique(null, username, email);
         User user = new User();
         apply(user, request, username, email);
-        userRepository.save(user);
-        return user;
+        User saved = userRepository.save(user);
+        return userRepository.findDetailedById(saved.getId()).orElse(saved);
     }
 
     @Transactional
     public User update(Long id, UserRequest request) {
-        User user = getById(id);
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new ApiNotFoundException("User %d was not found".formatted(id)));
         String username = ValidationSupport.normalizeLower(request.username(), "Username");
         String email = ValidationSupport.normalizeLower(request.email(), "Email");
         ensureUnique(id, username, email);
         apply(user, request, username, email);
-        return user;
+        userRepository.save(user);
+        return userRepository.findDetailedById(id)
+                .orElseThrow(() -> new ApiNotFoundException("User %d was not found".formatted(id)));
     }
 
     private void apply(User user, UserRequest request, String normalizedUsername, String normalizedEmail) {
