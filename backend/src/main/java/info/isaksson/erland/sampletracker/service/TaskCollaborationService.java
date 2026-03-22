@@ -17,12 +17,12 @@ import info.isaksson.erland.sampletracker.repository.AttachmentRepository;
 import info.isaksson.erland.sampletracker.repository.CommentRepository;
 import info.isaksson.erland.sampletracker.repository.LabelRepository;
 import info.isaksson.erland.sampletracker.repository.TaskDependencyRepository;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 import java.util.Comparator;
 import java.util.List;
 
-@ApplicationScoped
+@Service
 public class TaskCollaborationService {
 
     private final TaskService taskService;

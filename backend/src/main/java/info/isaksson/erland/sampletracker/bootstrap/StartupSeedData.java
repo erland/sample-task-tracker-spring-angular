@@ -20,31 +20,36 @@ import info.isaksson.erland.sampletracker.repository.CommentRepository;
 import info.isaksson.erland.sampletracker.repository.LabelRepository;
 import info.isaksson.erland.sampletracker.repository.ProjectRepository;
 import info.isaksson.erland.sampletracker.repository.TeamRepository;
-import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
-import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import io.quarkus.runtime.StartupEvent;
 import java.time.LocalDate;
 
-@ApplicationScoped
+import org.springframework.stereotype.Component;
+
+@Component
 public class StartupSeedData {
 
-    @Inject
-    TeamRepository teamRepository;
+    private final TeamRepository teamRepository;
+    private final ProjectRepository projectRepository;
+    private final LabelRepository labelRepository;
+    private final CommentRepository commentRepository;
+    private final AttachmentRepository attachmentRepository;
 
-    @Inject
-    ProjectRepository projectRepository;
-
-    @Inject
-    LabelRepository labelRepository;
-
-    @Inject
-    CommentRepository commentRepository;
-
-    @Inject
-    AttachmentRepository attachmentRepository;
+    public StartupSeedData(
+            TeamRepository teamRepository,
+            ProjectRepository projectRepository,
+            LabelRepository labelRepository,
+            CommentRepository commentRepository,
+            AttachmentRepository attachmentRepository
+    ) {
+        this.teamRepository = teamRepository;
+        this.projectRepository = projectRepository;
+        this.labelRepository = labelRepository;
+        this.commentRepository = commentRepository;
+        this.attachmentRepository = attachmentRepository;
+    }
 
     @ConfigProperty(name = "sampletracker.seed.enabled", defaultValue = "true")
     boolean seedEnabled;

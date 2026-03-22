@@ -10,12 +10,12 @@ import info.isaksson.erland.sampletracker.domain.UserStatus;
 import info.isaksson.erland.sampletracker.repository.ProjectRepository;
 import info.isaksson.erland.sampletracker.repository.TaskRepository;
 import info.isaksson.erland.sampletracker.repository.UserRepository;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 import java.util.Comparator;
 import java.util.List;
 
-@ApplicationScoped
+@Service
 public class TaskService {
 
     private final TaskRepository taskRepository;

@@ -5,11 +5,11 @@ import info.isaksson.erland.sampletracker.api.error.ApiConflictException;
 import info.isaksson.erland.sampletracker.api.error.ApiNotFoundException;
 import info.isaksson.erland.sampletracker.domain.Team;
 import info.isaksson.erland.sampletracker.repository.TeamRepository;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 import java.util.List;
 
-@ApplicationScoped
+@Service
 public class TeamService {
 
     private final TeamRepository teamRepository;

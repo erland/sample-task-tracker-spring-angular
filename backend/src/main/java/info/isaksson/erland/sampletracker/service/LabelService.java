@@ -4,11 +4,11 @@ import info.isaksson.erland.sampletracker.api.dto.LabelRequest;
 import info.isaksson.erland.sampletracker.api.error.ApiConflictException;
 import info.isaksson.erland.sampletracker.domain.Label;
 import info.isaksson.erland.sampletracker.repository.LabelRepository;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 import java.util.List;
 
-@ApplicationScoped
+@Service
 public class LabelService {
 
     private final LabelRepository labelRepository;

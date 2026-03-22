@@ -12,12 +12,12 @@ import info.isaksson.erland.sampletracker.domain.UserStatus;
 import info.isaksson.erland.sampletracker.repository.ProjectRepository;
 import info.isaksson.erland.sampletracker.repository.TeamRepository;
 import info.isaksson.erland.sampletracker.repository.UserRepository;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Set;
 
-@ApplicationScoped
+@Service
 public class ProjectService {
 
     private final ProjectRepository projectRepository;

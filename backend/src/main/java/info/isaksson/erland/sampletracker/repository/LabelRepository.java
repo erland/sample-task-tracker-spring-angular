@@ -2,10 +2,10 @@ package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.Label;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
-@ApplicationScoped
+@Repository
 public class LabelRepository implements PanacheRepository<Label> {
 
     public Optional<Label> findByName(String name) {

@@ -2,10 +2,10 @@ package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.User;
 import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Repository;
 import java.util.Optional;
 
-@ApplicationScoped
+@Repository
 public class UserRepository implements PanacheRepository<User> {
 
     public Optional<User> findByUsername(String username) {

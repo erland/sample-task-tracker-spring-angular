@@ -22,11 +22,11 @@ import info.isaksson.erland.sampletracker.domain.TaskDependency;
 import info.isaksson.erland.sampletracker.domain.Team;
 import info.isaksson.erland.sampletracker.domain.User;
 import info.isaksson.erland.sampletracker.domain.UserProfile;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Component;
 import java.util.Comparator;
 import java.util.List;
 
-@ApplicationScoped
+@Component
 public class ApiMapper {
 
     public TeamResponse toTeamResponse(Team team) {
