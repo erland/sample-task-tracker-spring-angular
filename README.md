@@ -200,6 +200,10 @@ A short structural guide is provided in:
 
 - `docs/architecture-notes.md`
 
+Spring migration parity verification and follow-up notes are provided in:
+
+- `docs/spring-migration-parity-checklist.md`
+
 ## Recommended one-shot verification
 
 ```bash
@@ -233,9 +237,6 @@ Backend runtime values consumed by Spring Boot:
 - `DB_USERNAME`
 - `DB_PASSWORD`
 - `SAMPLETRACKER_SEED_ENABLED`
-
-Compatibility note:
-
 
 ## Notes and caveats
 
