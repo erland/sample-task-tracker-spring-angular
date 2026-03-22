@@ -297,3 +297,13 @@ The Docker/demo setup serves the frontend and proxies backend requests through t
 - Quarkus health: `http://localhost:8081/q/health`
 
 This avoids browser CORS issues in the packaged demo environment. The backend container is still reachable from the frontend container over the internal Docker network as `http://backend:8080`, but it is not published directly to the host by default.
+
+
+## Angular migration progress
+
+### Step 3 completed
+- Added Angular API model types under `frontend-angular/src/app/core/models/api.ts`.
+- Added Angular API configuration and runtime base-url token under `frontend-angular/src/app/core/api/api-config.ts`.
+- Added shared Angular API error mapping under `frontend-angular/src/app/core/api/http-error.ts`.
+- Added `TaskTrackerApiService` with typed methods mirroring the React frontend client layer.
+- Updated Angular bootstrap to provide `HttpClient` with fetch-based transport.
