@@ -15,47 +15,39 @@ import info.isaksson.erland.sampletracker.domain.TeamType;
 import info.isaksson.erland.sampletracker.domain.User;
 import info.isaksson.erland.sampletracker.domain.UserProfile;
 import info.isaksson.erland.sampletracker.domain.UserStatus;
-import info.isaksson.erland.sampletracker.repository.AttachmentRepository;
-import info.isaksson.erland.sampletracker.repository.CommentRepository;
 import info.isaksson.erland.sampletracker.repository.LabelRepository;
-import info.isaksson.erland.sampletracker.repository.ProjectRepository;
 import info.isaksson.erland.sampletracker.repository.TeamRepository;
-import jakarta.enterprise.event.Observes;
-import jakarta.transaction.Transactional;
-import org.eclipse.microprofile.config.inject.ConfigProperty;
-import io.quarkus.runtime.StartupEvent;
 import java.time.LocalDate;
-
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
-public class StartupSeedData {
+public class StartupSeedData implements ApplicationRunner {
 
     private final TeamRepository teamRepository;
-    private final ProjectRepository projectRepository;
     private final LabelRepository labelRepository;
-    private final CommentRepository commentRepository;
-    private final AttachmentRepository attachmentRepository;
+    private final boolean seedEnabled;
 
     public StartupSeedData(
             TeamRepository teamRepository,
-            ProjectRepository projectRepository,
             LabelRepository labelRepository,
-            CommentRepository commentRepository,
-            AttachmentRepository attachmentRepository
+            @Value("${sampletracker.seed.enabled:true}") boolean seedEnabled
     ) {
         this.teamRepository = teamRepository;
-        this.projectRepository = projectRepository;
         this.labelRepository = labelRepository;
-        this.commentRepository = commentRepository;
-        this.attachmentRepository = attachmentRepository;
+        this.seedEnabled = seedEnabled;
     }
 
-    @ConfigProperty(name = "sampletracker.seed.enabled", defaultValue = "true")
-    boolean seedEnabled;
+    @Override
+    public void run(ApplicationArguments args) {
+        seedIfNeeded();
+    }
 
     @Transactional
-    void onStart(@Observes StartupEvent event) {
+    void seedIfNeeded() {
         if (!seedEnabled || teamRepository.count() > 0) {
             return;
         }
