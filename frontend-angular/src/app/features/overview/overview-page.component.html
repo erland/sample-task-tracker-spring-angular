@@ -2,43 +2,121 @@
   <app-breadcrumbs [items]="breadcrumbs" />
 
   <app-page-header
-    title="Angular migration overview"
-    description="The Angular workspace now has reusable shared UI building blocks and cross-cutting helpers that mirror the React frontend foundation."
+    title="Application overview"
+    description="This Angular overview now exercises the real backend API and gives the migration a concrete dashboard baseline before the CRUD feature pages are ported."
   />
 
-  <app-status-message
-    title="Step 4 complete"
-    message="Shared page headers, breadcrumbs, loading state, status messages, link lists, formatting helpers, and submit-state helpers are now available for later feature migration steps."
-    tone="success"
-  />
-
-  <div class="card-grid">
-    <article class="card nav-card">
-      <h3>What this step adds</h3>
-      <ul class="plain-list">
-        <li>Angular shared components for common page patterns</li>
-        <li>Formatting helpers and submit-state utilities</li>
-        <li>A reusable foundation for feature pages and forms</li>
-      </ul>
+  @if (loading()) {
+    <article class="hero-panel">
+      <app-loading-state message="Loading overview data from the backend API…" />
     </article>
+  } @else {
+    <app-status-message
+      [title]="healthTitle()"
+      [message]="healthMessage()"
+      [tone]="healthTone()"
+    />
 
-    <article class="card nav-card">
-      <h3>Migration milestone</h3>
-      <p>Shared UI foundation established on {{ milestoneDate }}.</p>
-      <app-loading-state message="Feature pages still use placeholders until the feature migration steps begin." />
-    </article>
-  </div>
+    <div class="hero-panel overview-hero">
+      <div>
+        <p class="eyebrow">Current scope</p>
+        <h3>Angular can now render a real dashboard using the shared service layer.</h3>
+        <p>
+          The overview validates shell layout, routing, HTTP integration, shared UI components, and basic domain navigation before feature-by-feature migration begins.
+        </p>
+      </div>
+      <div class="hero-summary">
+        <span class="hero-stat">{{ teams().length }} teams</span>
+        <span class="hero-stat">{{ users().length }} users</span>
+        <span class="hero-stat">{{ projects().length }} projects</span>
+        <span class="hero-stat">{{ tasks().length }} tasks</span>
+      </div>
+    </div>
 
-  <div class="card-grid">
-    <article class="card nav-card">
-      <h3>Feature route shortcuts</h3>
-      <app-entity-link-list [items]="quickLinks" [to]="toMigrationRoute" />
-    </article>
+    <section class="section-stack">
+      <h3>Domain summary</h3>
+      <div class="card-grid metric-grid">
+        <article class="card nav-card metric-card">
+          <p class="eyebrow">Teams</p>
+          <h3>{{ teams().length }}</h3>
+          <p>Seeded delivery teams available for the upcoming Angular Teams migration.</p>
+          <a routerLink="/teams" class="text-link">Open Teams</a>
+        </article>
 
-    <article class="card nav-card">
-      <h3>Next migration focus</h3>
-      <p><a routerLink="/teams" class="text-link">Start with Teams feature parity</a></p>
-      <p><a routerLink="/tasks" class="text-link">Keep task detail decomposition for later</a></p>
-    </article>
-  </div>
+        <article class="card nav-card metric-card">
+          <p class="eyebrow">Users</p>
+          <h3>{{ users().length }}</h3>
+          <p>{{ totalAssignedTasks() }} assigned tasks are already visible through user summaries.</p>
+          <a routerLink="/users" class="text-link">Open Users</a>
+        </article>
+
+        <article class="card nav-card metric-card">
+          <p class="eyebrow">Projects</p>
+          <h3>{{ projects().length }}</h3>
+          <p>Project detail and member navigation can be rebuilt on top of the same API contracts.</p>
+          <a routerLink="/projects" class="text-link">Open Projects</a>
+        </article>
+
+        <article class="card nav-card metric-card">
+          <p class="eyebrow">Tasks</p>
+          <h3>{{ tasks().length }}</h3>
+          <p>{{ taskDueSoonCount() }} tasks are due within the next seven days.</p>
+          <a routerLink="/tasks" class="text-link">Open Tasks</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-stack">
+      <h3>Browse the sample domain</h3>
+      <div class="card-grid">
+        <article class="card nav-card">
+          <h3>Teams</h3>
+          <p>Inspect seeded delivery teams and their activity footprint.</p>
+          <app-entity-link-list [items]="teamLinks()" [to]="toTeamRoute" emptyLabel="No teams found." />
+        </article>
+
+        <article class="card nav-card">
+          <h3>Users</h3>
+          <p>Browse users, profiles, team ownership, and project membership.</p>
+          <app-entity-link-list [items]="userLinks()" [to]="toUserRoute" emptyLabel="No users found." />
+        </article>
+
+        <article class="card nav-card">
+          <h3>Projects</h3>
+          <p>Review projects, details, members, and associated tasks.</p>
+          <app-entity-link-list [items]="projectLinks()" [to]="toProjectRoute" emptyLabel="No projects found." />
+        </article>
+
+        <article class="card nav-card">
+          <h3>Tasks</h3>
+          <p>Look across the work backlog with project and assignee context.</p>
+          <app-entity-link-list [items]="taskLinks()" [to]="toTaskRoute" emptyLabel="No tasks found." />
+        </article>
+      </div>
+    </section>
+
+    <section class="section-stack">
+      <h3>Migration checkpoints</h3>
+      <div class="card-grid">
+        <article class="card nav-card">
+          <h3>Validated in this step</h3>
+          <ul class="plain-list">
+            <li>Angular shell and router are rendering a non-placeholder page</li>
+            <li>Shared API service is calling live backend endpoints</li>
+            <li>Shared UI components are reused in a realistic feature page</li>
+          </ul>
+        </article>
+
+        <article class="card nav-card">
+          <h3>Next up</h3>
+          <p>
+            <a routerLink="/teams" class="text-link">Teams</a> is the first full CRUD feature to port end to end.
+          </p>
+          <p>
+            The dashboard can serve as the Angular reference pattern for data loading, summary cards, and cross-feature navigation.
+          </p>
+        </article>
+      </div>
+    </section>
+  }
 </section>

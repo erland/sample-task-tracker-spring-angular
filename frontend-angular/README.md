@@ -2,7 +2,7 @@
 
 This workspace is the Angular conversion track for the sample task tracker frontend.
 
-Current scope after Step 4:
+Current scope after Step 5:
 
 - Angular workspace created alongside the existing React frontend
 - standalone bootstrap, router, and application shell in place
@@ -17,10 +17,11 @@ Current scope after Step 4:
   - form card / form actions
   - date formatting helper
   - submit-state helper
+- overview page now loads real backend data and renders a live Angular dashboard
 
 Not included yet:
 
-- real Teams, Users, Projects, Tasks, or Runtime feature pages
+- real Teams, Users, Projects, Tasks, or Runtime feature pages beyond the overview dashboard
 - reactive forms for editors
 - task detail decomposition
 - Angular Docker/dev workflow integration
