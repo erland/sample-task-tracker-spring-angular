@@ -307,3 +307,8 @@ This avoids browser CORS issues in the packaged demo environment. The backend co
 - Added shared Angular API error mapping under `frontend-angular/src/app/core/api/http-error.ts`.
 - Added `TaskTrackerApiService` with typed methods mirroring the React frontend client layer.
 - Updated Angular bootstrap to provide `HttpClient` with fetch-based transport.
+
+
+## Angular migration progress
+
+Step 10 is now implemented: the Angular `/tasks/:id` route is rebuilt as a decomposed feature with a task detail store plus separate summary, labels, dependencies, comments, and attachments panels.

@@ -6,6 +6,7 @@ import { PlaceholderPageComponent } from './features/placeholder/placeholder-pag
 import { ProjectDetailPageComponent } from './features/projects/project-detail-page.component';
 import { ProjectEditorPageComponent } from './features/projects/project-editor-page.component';
 import { ProjectsPageComponent } from './features/projects/projects-page.component';
+import { TaskDetailPageComponent } from './features/tasks/task-detail-page.component';
 import { TaskEditorPageComponent } from './features/tasks/task-editor-page.component';
 import { TasksPageComponent } from './features/tasks/tasks-page.component';
 import { TeamDetailPageComponent } from './features/teams/team-detail-page.component';
@@ -85,7 +86,11 @@ export const routes: Routes = [
         component: TasksPageComponent,
         title: 'Tasks | Team Project Tracker'
       },
-      placeholderRoute('tasks/:id', 'Task detail', 'Task detail page placeholder. Step 10 will decompose this route into smaller Angular components.'),
+      {
+        path: 'tasks/:id',
+        component: TaskDetailPageComponent,
+        title: 'Task detail | Team Project Tracker'
+      },
       {
         path: 'tasks/:id/edit',
         component: TaskEditorPageComponent,

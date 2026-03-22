@@ -59,3 +59,8 @@ npm start
 ```bash
 npm run build
 ```
+
+
+## Angular migration progress
+
+Step 10 is now implemented: the Angular `/tasks/:id` route is rebuilt as a decomposed feature with a task detail store plus separate summary, labels, dependencies, comments, and attachments panels.
