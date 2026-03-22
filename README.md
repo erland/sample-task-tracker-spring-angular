@@ -182,7 +182,7 @@ npm install
 npm start
 ```
 
-The Angular conversion workspace now includes the application shell, shared service layer, shared UI helpers, the overview dashboard, the Teams/Users/Projects features end to end, the full Tasks feature including the decomposed detail page, and the Runtime page.
+The Angular conversion workspace now includes the application shell, shared service layer, shared UI helpers, the overview dashboard, the Teams/Users/Projects features end to end, the full Tasks feature including the decomposed detail page, the Runtime page, and a focused Angular unit-test safety net around shared helpers and the task detail store.
 The React frontend is still kept alongside Angular as the reference implementation until the final cleanup and dev-environment transition steps are completed.
 
 ## Running tests
@@ -209,6 +209,16 @@ npm install
 npm run test:run
 npm run build
 ```
+
+## Angular frontend tests
+
+```bash
+cd frontend-angular
+npm install
+npm run test:run
+```
+
+The Angular test baseline focuses on the shared helper layer and the decomposed task detail orchestration logic first, so future refactors have a small but useful safety net.
 
 ## Demo smoke checks
 
@@ -312,3 +322,5 @@ This avoids browser CORS issues in the packaged demo environment. The backend co
 ## Angular migration progress
 
 Step 10 is now implemented: the Angular `/tasks/:id` route is rebuilt as a decomposed feature with a task detail store plus separate summary, labels, dependencies, comments, and attachments panels.
+
+Build note: Angular 21.2.x expects a Vitest 4 peer when Vitest is installed. The frontend-angular workspace now pins `vitest` to `^4.1.0` to avoid the npm `ERESOLVE` conflict seen with Vitest 3.

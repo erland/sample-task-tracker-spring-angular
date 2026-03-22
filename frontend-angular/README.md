@@ -2,7 +2,7 @@
 
 This workspace is the Angular conversion track for the sample task tracker frontend.
 
-Current scope after Step 11:
+Current scope after Step 12:
 
 - Angular workspace created alongside the existing React frontend
 - standalone bootstrap, router, and application shell in place
@@ -35,6 +35,11 @@ Current scope after Step 11:
   - task create/edit with Angular reactive forms
   - task detail split into summary, labels, dependencies, comments, and attachments panels
 - Runtime page ported and route parity completed for the Angular shell
+- Angular unit test safety net added:
+  - API error mapping tests
+  - date formatting tests
+  - submit-state helper tests
+  - task detail store tests
 
 Not included yet:
 
@@ -59,7 +64,15 @@ npm start
 npm run build
 ```
 
+## Test
+
+```bash
+npm install
+npm run test:run
+```
 
 ## Angular migration progress
 
-Step 11 is now implemented: the Angular frontend now has a real runtime page and complete route parity with the React frontend.
+Step 12 is now implemented: the Angular frontend now includes a focused unit-test safety net around shared helpers and the decomposed task detail store.
+
+Build note: Angular 21.2.x expects a Vitest 4 peer when Vitest is installed. The frontend-angular workspace now pins `vitest` to `^4.1.0` to avoid the npm `ERESOLVE` conflict seen with Vitest 3.
