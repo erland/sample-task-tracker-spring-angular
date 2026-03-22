@@ -20,6 +20,7 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
             "project.members",
             "assignee",
             "labels",
+            "labels.tasks",
             "comments",
             "comments.author",
             "attachments",

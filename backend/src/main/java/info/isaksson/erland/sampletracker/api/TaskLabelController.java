@@ -3,6 +3,7 @@ package info.isaksson.erland.sampletracker.api;
 import info.isaksson.erland.sampletracker.api.dto.LabelResponse;
 import info.isaksson.erland.sampletracker.api.mapper.ApiMapper;
 import info.isaksson.erland.sampletracker.service.TaskCollaborationService;
+import jakarta.validation.constraints.Positive;
 import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

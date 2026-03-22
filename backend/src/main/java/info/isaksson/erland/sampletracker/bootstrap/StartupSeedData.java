@@ -42,11 +42,11 @@ public class StartupSeedData implements ApplicationRunner {
     }
 
     @Override
+    @Transactional
     public void run(ApplicationArguments args) {
         seedIfNeeded();
     }
 
-    @Transactional
     void seedIfNeeded() {
         if (!seedEnabled || teamRepository.count() > 0) {
             return;
