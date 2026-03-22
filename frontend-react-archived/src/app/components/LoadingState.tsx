@@ -1,3 +1,0 @@
-export function LoadingState({ message = 'Loading…' }: { message?: string }) {
-  return <p className="muted-text">{message}</p>
-}
