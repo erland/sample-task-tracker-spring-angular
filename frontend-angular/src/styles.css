@@ -458,3 +458,52 @@ button:disabled {
     justify-content: flex-start;
   }
 }
+
+
+.table-card {
+  overflow-x: auto;
+}
+
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-card th,
+.table-card td {
+  text-align: left;
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.table-card th {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.table-subtext {
+  margin-top: 0.15rem;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.form-grid {
+  align-items: start;
+}
+
+.full-width-field {
+  grid-column: 1 / -1;
+}
+
+.stack-block {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stack-block h4,
+.stack-block p {
+  margin: 0;
+}

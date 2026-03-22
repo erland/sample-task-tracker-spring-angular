@@ -6,6 +6,9 @@ import { PlaceholderPageComponent } from './features/placeholder/placeholder-pag
 import { TeamDetailPageComponent } from './features/teams/team-detail-page.component';
 import { TeamEditorPageComponent } from './features/teams/team-editor-page.component';
 import { TeamsPageComponent } from './features/teams/teams-page.component';
+import { UserDetailPageComponent } from './features/users/user-detail-page.component';
+import { UserEditorPageComponent } from './features/users/user-editor-page.component';
+import { UsersPageComponent } from './features/users/users-page.component';
 
 function placeholderRoute(path: string, title: string, description: string) {
   return {
@@ -42,9 +45,21 @@ export const routes: Routes = [
         component: TeamEditorPageComponent,
         title: 'Team editor | Team Project Tracker'
       },
-      placeholderRoute('users', 'Users', 'Users list page placeholder. Step 7 will migrate the Users feature end to end.'),
-      placeholderRoute('users/:id', 'User detail', 'User detail page placeholder. The detail view will be implemented during the Users migration step.'),
-      placeholderRoute('users/:id/edit', 'User editor', 'User editor page placeholder. Create/edit behavior will be rebuilt with Angular reactive forms.'),
+      {
+        path: 'users',
+        component: UsersPageComponent,
+        title: 'Users | Team Project Tracker'
+      },
+      {
+        path: 'users/:id',
+        component: UserDetailPageComponent,
+        title: 'User detail | Team Project Tracker'
+      },
+      {
+        path: 'users/:id/edit',
+        component: UserEditorPageComponent,
+        title: 'User editor | Team Project Tracker'
+      },
       placeholderRoute('projects', 'Projects', 'Projects list page placeholder. Step 8 will migrate the Projects feature end to end.'),
       placeholderRoute('projects/:id', 'Project detail', 'Project detail page placeholder. The detail view will be implemented during the Projects migration step.'),
       placeholderRoute('projects/:id/edit', 'Project editor', 'Project editor page placeholder. Create/edit behavior will be rebuilt with Angular reactive forms.'),

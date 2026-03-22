@@ -2,7 +2,7 @@
 
 This workspace is the Angular conversion track for the sample task tracker frontend.
 
-Current scope after Step 6:
+Current scope after Step 7:
 
 - Angular workspace created alongside the existing React frontend
 - standalone bootstrap, router, and application shell in place
@@ -22,11 +22,14 @@ Current scope after Step 6:
   - teams list
   - team detail
   - team create/edit with Angular reactive forms
+- Users feature ported end to end:
+  - users list
+  - user detail
+  - user create/edit with Angular reactive forms
 
 Not included yet:
 
-- real Users, Projects, Tasks, or Runtime feature pages beyond the overview dashboard and Teams
-- reactive forms for editors
+- real Projects, Tasks, or Runtime feature pages beyond the overview dashboard, Teams, and Users
 - task detail decomposition
 - Angular Docker/dev workflow integration
 
