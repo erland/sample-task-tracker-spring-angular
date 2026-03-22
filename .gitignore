@@ -1,0 +1,24 @@
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+
+# Java / backend
+backend/target/
+
+# Local env
+.env
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+/*.zip
+
+# Angular frontend
+frontend-angular/node_modules/
+frontend-angular/dist/
+frontend-angular/.angular/
+frontend-angular/out-tsc/
