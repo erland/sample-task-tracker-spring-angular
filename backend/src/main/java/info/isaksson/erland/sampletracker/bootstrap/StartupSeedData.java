@@ -234,7 +234,7 @@ public class StartupSeedData {
         team.setCode(code);
         team.setDescription(description);
         team.setType(type);
-        teamRepository.persist(team);
+        teamRepository.save(team);
         return team;
     }
 
@@ -320,7 +320,7 @@ public class StartupSeedData {
         Label label = new Label();
         label.setName(name);
         label.setColorReference(colorReference);
-        labelRepository.persist(label);
+        labelRepository.save(label);
         return label;
     }
 

@@ -24,14 +24,14 @@ public class UserService {
         this.teamRepository = teamRepository;
     }
 
-    public List<User> listAll() {
-        return userRepository.listAll().stream()
+    public List<User> findAll() {
+        return userRepository.findAll().stream()
                 .sorted((left, right) -> left.getDisplayName().compareToIgnoreCase(right.getDisplayName()))
                 .toList();
     }
 
     public User getById(Long id) {
-        return userRepository.findByIdOptional(id)
+        return userRepository.findById(id)
                 .orElseThrow(() -> new ApiNotFoundException("User %d was not found".formatted(id)));
     }
 
@@ -42,7 +42,7 @@ public class UserService {
         ensureUnique(null, username, email);
         User user = new User();
         apply(user, request, username, email);
-        userRepository.persist(user);
+        userRepository.save(user);
         return user;
     }
 
@@ -57,7 +57,7 @@ public class UserService {
     }
 
     private void apply(User user, UserRequest request, String normalizedUsername, String normalizedEmail) {
-        Team team = teamRepository.findByIdOptional(request.teamId())
+        Team team = teamRepository.findById(request.teamId())
                 .orElseThrow(() -> new ApiNotFoundException("Team %d was not found".formatted(request.teamId())));
         user.setUsername(normalizedUsername);
         user.setEmail(normalizedEmail);

@@ -30,14 +30,14 @@ public class ProjectService {
         this.userRepository = userRepository;
     }
 
-    public List<Project> listAll() {
-        return projectRepository.listAll().stream()
+    public List<Project> findAll() {
+        return projectRepository.findAll().stream()
                 .sorted((left, right) -> left.getName().compareToIgnoreCase(right.getName()))
                 .toList();
     }
 
     public Project getById(Long id) {
-        return projectRepository.findByIdOptional(id)
+        return projectRepository.findById(id)
                 .orElseThrow(() -> new ApiNotFoundException("Project %d was not found".formatted(id)));
     }
 
@@ -47,7 +47,7 @@ public class ProjectService {
         ensureUnique(null, projectKey);
         Project project = new Project();
         apply(project, request, projectKey);
-        projectRepository.persist(project);
+        projectRepository.save(project);
         return project;
     }
 
@@ -61,7 +61,7 @@ public class ProjectService {
     }
 
     private void apply(Project project, ProjectRequest request, String normalizedProjectKey) {
-        Team team = teamRepository.findByIdOptional(request.teamId())
+        Team team = teamRepository.findById(request.teamId())
                 .orElseThrow(() -> new ApiNotFoundException("Team %d was not found".formatted(request.teamId())));
         project.setProjectKey(normalizedProjectKey);
         project.setName(ValidationSupport.normalizeRequired(request.name(), "Project name"));
@@ -90,7 +90,7 @@ public class ProjectService {
         Set<Long> distinctIds = ValidationSupport.requireDistinct(memberIds, "memberIds");
         Set<User> desiredMembers = new java.util.LinkedHashSet<>();
         for (Long memberId : distinctIds) {
-            User user = userRepository.findByIdOptional(memberId)
+            User user = userRepository.findById(memberId)
                     .orElseThrow(() -> new ApiNotFoundException("User %d was not found".formatted(memberId)));
             if (!user.getTeam().getId().equals(team.getId())) {
                 throw new ApiConflictException("Project members must belong to the owning team");

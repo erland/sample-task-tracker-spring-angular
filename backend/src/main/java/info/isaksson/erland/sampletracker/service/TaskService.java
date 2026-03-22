@@ -28,19 +28,19 @@ public class TaskService {
         this.userRepository = userRepository;
     }
 
-    public List<Task> listAll() {
+    public List<Task> findAll() {
         return listAll(null);
     }
 
     public List<Task> listAll(Long projectId) {
-        List<Task> tasks = projectId == null ? taskRepository.listAll() : taskRepository.listByProjectId(projectId);
+        List<Task> tasks = projectId == null ? taskRepository.findAll() : taskRepository.findByProjectId(projectId);
         return tasks.stream()
                 .sorted(Comparator.comparing(Task::getTitle, String.CASE_INSENSITIVE_ORDER))
                 .toList();
     }
 
     public Task getById(Long id) {
-        return taskRepository.findByIdOptional(id)
+        return taskRepository.findById(id)
                 .orElseThrow(() -> new ApiNotFoundException("Task %d was not found".formatted(id)));
     }
 
@@ -48,7 +48,7 @@ public class TaskService {
     public Task create(TaskRequest request) {
         Task task = new Task();
         apply(task, request);
-        taskRepository.persist(task);
+        taskRepository.save(task);
         return task;
     }
 
@@ -60,11 +60,11 @@ public class TaskService {
     }
 
     private void apply(Task task, TaskRequest request) {
-        Project project = projectRepository.findByIdOptional(request.projectId())
+        Project project = projectRepository.findById(request.projectId())
                 .orElseThrow(() -> new ApiNotFoundException("Project %d was not found".formatted(request.projectId())));
         User assignee = null;
         if (request.assigneeId() != null) {
-            assignee = userRepository.findByIdOptional(request.assigneeId())
+            assignee = userRepository.findById(request.assigneeId())
                     .orElseThrow(() -> new ApiNotFoundException("User %d was not found".formatted(request.assigneeId())));
             if (!assignee.getTeam().getId().equals(project.getTeam().getId())) {
                 throw new ApiConflictException("Task assignee must belong to the same team as the project");
@@ -79,7 +79,7 @@ public class TaskService {
             }
         }
         String title = ValidationSupport.normalizeRequired(request.title(), "Task title");
-        boolean duplicateTitle = taskRepository.listByProjectId(project.getId()).stream()
+        boolean duplicateTitle = taskRepository.findByProjectId(project.getId()).stream()
                 .filter(existing -> task.getId() == null || !existing.getId().equals(task.getId()))
                 .anyMatch(existing -> existing.getTitle().equalsIgnoreCase(title));
         if (duplicateTitle) {

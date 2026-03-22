@@ -18,14 +18,14 @@ public class TeamService {
         this.teamRepository = teamRepository;
     }
 
-    public List<Team> listAll() {
-        return teamRepository.listAll().stream()
+    public List<Team> findAll() {
+        return teamRepository.findAll().stream()
                 .sorted((left, right) -> left.getName().compareToIgnoreCase(right.getName()))
                 .toList();
     }
 
     public Team getById(Long id) {
-        return teamRepository.findByIdOptional(id)
+        return teamRepository.findById(id)
                 .orElseThrow(() -> new ApiNotFoundException("Team %d was not found".formatted(id)));
     }
 
@@ -36,7 +36,7 @@ public class TeamService {
         ensureUnique(null, name, code);
         Team team = new Team();
         apply(team, request, name, code);
-        teamRepository.persist(team);
+        teamRepository.save(team);
         return team;
     }
 
@@ -58,7 +58,7 @@ public class TeamService {
     }
 
     private void ensureUnique(Long currentId, String name, String code) {
-        teamRepository.findByName(name)
+        teamRepository.findByNameIgnoreCase(name)
                 .filter(existing -> !existing.getId().equals(currentId))
                 .ifPresent(existing -> { throw new ApiConflictException("Team name already exists: " + name); });
         teamRepository.findByCode(code)

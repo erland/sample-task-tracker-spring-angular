@@ -1,18 +1,11 @@
 package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.User;
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.Optional;
 
-@Repository
-public class UserRepository implements PanacheRepository<User> {
-
-    public Optional<User> findByUsername(String username) {
-        return find("username", username).firstResultOptional();
-    }
-
-    public Optional<User> findByEmail(String email) {
-        return find("email", email).firstResultOptional();
-    }
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+    Optional<User> findByEmail(String email);
 }

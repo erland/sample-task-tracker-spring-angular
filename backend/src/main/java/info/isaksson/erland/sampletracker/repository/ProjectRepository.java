@@ -1,14 +1,10 @@
 package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.Project;
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.Optional;
 
-@Repository
-public class ProjectRepository implements PanacheRepository<Project> {
-
-    public Optional<Project> findByProjectKey(String projectKey) {
-        return find("projectKey", projectKey).firstResultOptional();
-    }
+public interface ProjectRepository extends JpaRepository<Project, Long> {
+    Optional<Project> findByProjectKey(String projectKey);
 }

@@ -17,8 +17,8 @@ public class LabelService {
         this.labelRepository = labelRepository;
     }
 
-    public List<Label> listAll() {
-        return labelRepository.listAll().stream()
+    public List<Label> findAll() {
+        return labelRepository.findAll().stream()
                 .sorted((left, right) -> left.getName().compareToIgnoreCase(right.getName()))
                 .toList();
     }
@@ -26,12 +26,12 @@ public class LabelService {
     @Transactional
     public Label create(LabelRequest request) {
         String name = ValidationSupport.normalizeRequired(request.name(), "Label name");
-        labelRepository.findByName(name)
+        labelRepository.findByNameIgnoreCase(name)
                 .ifPresent(existing -> { throw new ApiConflictException("Label name already exists: " + name); });
         Label label = new Label();
         label.setName(name);
         label.setColorReference(ValidationSupport.normalizeOptional(request.colorReference()));
-        labelRepository.persist(label);
+        labelRepository.save(label);
         return label;
     }
 }

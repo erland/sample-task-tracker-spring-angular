@@ -1,9 +1,7 @@
 package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.Comment;
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-@Repository
-public class CommentRepository implements PanacheRepository<Comment> {
+public interface CommentRepository extends JpaRepository<Comment, Long> {
 }

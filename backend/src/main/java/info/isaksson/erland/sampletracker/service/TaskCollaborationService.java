@@ -57,7 +57,7 @@ public class TaskCollaborationService {
     @Transactional
     public Label assignLabel(Long taskId, Long labelId) {
         Task task = taskService.getById(taskId);
-        Label label = labelRepository.findByIdOptional(labelId)
+        Label label = labelRepository.findById(labelId)
                 .orElseThrow(() -> new ApiNotFoundException("Label %d was not found".formatted(labelId)));
         boolean alreadyAssigned = task.getLabels().stream().anyMatch(existing -> existing.getId().equals(labelId));
         if (alreadyAssigned) {
@@ -70,7 +70,7 @@ public class TaskCollaborationService {
     @Transactional
     public void removeLabel(Long taskId, Long labelId) {
         Task task = taskService.getById(taskId);
-        Label label = labelRepository.findByIdOptional(labelId)
+        Label label = labelRepository.findById(labelId)
                 .orElseThrow(() -> new ApiNotFoundException("Label %d was not found".formatted(labelId)));
         boolean removed = task.getLabels().removeIf(existing -> existing.getId().equals(labelId));
         if (!removed) {
@@ -94,7 +94,7 @@ public class TaskCollaborationService {
         comment.setContent(ValidationSupport.normalizeRequired(request.content(), "Comment content"));
         comment.setAuthor(author);
         comment.setTask(task);
-        commentRepository.persist(comment);
+        commentRepository.save(comment);
         task.getComments().add(comment);
         author.getCommentsAuthored().add(comment);
         return comment;
@@ -117,7 +117,7 @@ public class TaskCollaborationService {
         attachment.setStorageReference(ValidationSupport.normalizeRequired(request.storageReference(), "Storage reference"));
         attachment.setUploadedBy(uploadedBy);
         attachment.setTask(task);
-        attachmentRepository.persist(attachment);
+        attachmentRepository.save(attachment);
         task.getAttachments().add(attachment);
         uploadedBy.getUploadedAttachments().add(attachment);
         return attachment;
@@ -147,7 +147,7 @@ public class TaskCollaborationService {
         TaskDependency dependency = new TaskDependency();
         dependency.setPredecessorTask(predecessor);
         dependency.setSuccessorTask(task);
-        taskDependencyRepository.persist(dependency);
+        taskDependencyRepository.save(dependency);
         task.getPrerequisites().add(dependency);
         predecessor.getDependents().add(dependency);
         return dependency;

@@ -1,14 +1,10 @@
 package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.Task;
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.List;
 
-@Repository
-public class TaskRepository implements PanacheRepository<Task> {
-
-    public List<Task> listByProjectId(Long projectId) {
-        return list("project.id", projectId);
-    }
+public interface TaskRepository extends JpaRepository<Task, Long> {
+    List<Task> findByProjectId(Long projectId);
 }

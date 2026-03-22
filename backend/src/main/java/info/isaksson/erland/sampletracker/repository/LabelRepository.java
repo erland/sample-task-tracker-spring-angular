@@ -1,14 +1,10 @@
 package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.Label;
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+
 import java.util.Optional;
 
-@Repository
-public class LabelRepository implements PanacheRepository<Label> {
-
-    public Optional<Label> findByName(String name) {
-        return find("lower(name)", name.toLowerCase()).firstResultOptional();
-    }
+public interface LabelRepository extends JpaRepository<Label, Long> {
+    Optional<Label> findByNameIgnoreCase(String name);
 }

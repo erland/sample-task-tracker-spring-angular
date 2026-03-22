@@ -1,9 +1,7 @@
 package info.isaksson.erland.sampletracker.repository;
 
 import info.isaksson.erland.sampletracker.domain.Attachment;
-import io.quarkus.hibernate.orm.panache.PanacheRepository;
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-@Repository
-public class AttachmentRepository implements PanacheRepository<Attachment> {
+public interface AttachmentRepository extends JpaRepository<Attachment, Long> {
 }
