@@ -76,6 +76,7 @@ export type ProjectRequest = {
     businessGoal: string;
     budgetCode: string;
     riskClassification: string;
+    targetDate?: string | null;
     notes: string | null;
   };
 };

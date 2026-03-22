@@ -3,6 +3,9 @@ import { Routes } from '@angular/router';
 import { AppShellComponent } from './core/layout/app-shell.component';
 import { OverviewPageComponent } from './features/overview/overview-page.component';
 import { PlaceholderPageComponent } from './features/placeholder/placeholder-page.component';
+import { ProjectDetailPageComponent } from './features/projects/project-detail-page.component';
+import { ProjectEditorPageComponent } from './features/projects/project-editor-page.component';
+import { ProjectsPageComponent } from './features/projects/projects-page.component';
 import { TeamDetailPageComponent } from './features/teams/team-detail-page.component';
 import { TeamEditorPageComponent } from './features/teams/team-editor-page.component';
 import { TeamsPageComponent } from './features/teams/teams-page.component';
@@ -60,9 +63,21 @@ export const routes: Routes = [
         component: UserEditorPageComponent,
         title: 'User editor | Team Project Tracker'
       },
-      placeholderRoute('projects', 'Projects', 'Projects list page placeholder. Step 8 will migrate the Projects feature end to end.'),
-      placeholderRoute('projects/:id', 'Project detail', 'Project detail page placeholder. The detail view will be implemented during the Projects migration step.'),
-      placeholderRoute('projects/:id/edit', 'Project editor', 'Project editor page placeholder. Create/edit behavior will be rebuilt with Angular reactive forms.'),
+      {
+        path: 'projects',
+        component: ProjectsPageComponent,
+        title: 'Projects | Team Project Tracker'
+      },
+      {
+        path: 'projects/:id',
+        component: ProjectDetailPageComponent,
+        title: 'Project detail | Team Project Tracker'
+      },
+      {
+        path: 'projects/:id/edit',
+        component: ProjectEditorPageComponent,
+        title: 'Project editor | Team Project Tracker'
+      },
       placeholderRoute('tasks', 'Tasks', 'Tasks list page placeholder. Step 9 will migrate list/editor flows before the detailed task view.'),
       placeholderRoute('tasks/:id', 'Task detail', 'Task detail page placeholder. Step 10 will decompose this route into smaller Angular components.'),
       placeholderRoute('tasks/:id/edit', 'Task editor', 'Task editor page placeholder. Create/edit behavior will be rebuilt with Angular reactive forms.'),

@@ -182,8 +182,8 @@ npm install
 npm start
 ```
 
-The Angular conversion workspace now includes the application shell, shared service layer, shared UI helpers, the overview dashboard, and the Teams and Users features end to end.
-The React frontend is still the reference implementation for the remaining Projects, Tasks, and Runtime features until later migration steps are completed.
+The Angular conversion workspace now includes the application shell, shared service layer, shared UI helpers, the overview dashboard, and the Teams, Users, and Projects features end to end.
+The React frontend is still the reference implementation for the remaining Tasks and Runtime features until later migration steps are completed.
 
 ## Running tests
 
