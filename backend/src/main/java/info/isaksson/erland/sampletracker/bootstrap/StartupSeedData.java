@@ -76,13 +76,13 @@ public class StartupSeedData implements ApplicationRunner {
                 "Coordinates platform modernization and delivery enablement.", "avatars/erika-lind.png");
         User jonas = createUser(platformTeam, "jonas.berg", "Jonas Berg", "jonas.berg@example.com", UserStatus.ACTIVE,
                 "Senior Backend Engineer", "Sundsvall", "+46-60-555-0102",
-                "Focuses on Quarkus services, migrations, and integrations.", "avatars/jonas-berg.png");
+                "Focuses on Spring Boot services, migrations, and integrations.", "avatars/jonas-berg.png");
         User mia = createUser(deliveryTeam, "mia.svensson", "Mia Svensson", "mia.svensson@example.com", UserStatus.ACTIVE,
                 "Project Manager", "Gothenburg", "+46-31-555-0103",
                 "Runs portfolio cadence and delivery planning.", "avatars/mia-svensson.png");
         User ali = createUser(deliveryTeam, "ali.hassan", "Ali Hassan", "ali.hassan@example.com", UserStatus.ACTIVE,
                 "Frontend Engineer", "Malmö", "+46-40-555-0104",
-                "Builds the React experience and shared UI patterns.", "avatars/ali-hassan.png");
+                "Builds the Angular experience and shared UI patterns.", "avatars/ali-hassan.png");
         User sofia = createUser(architectureTeam, "sofia.nyberg", "Sofia Nyberg", "sofia.nyberg@example.com", UserStatus.ACTIVE,
                 "Enterprise Architect", "Stockholm", "+46-8-555-0105",
                 "Maps systems, dependencies, and governance needs.", "avatars/sofia-nyberg.png");

@@ -11,7 +11,7 @@ import static org.hamcrest.CoreMatchers.notNullValue;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ActiveProfiles("test")
-class HealthResourceTest extends AbstractApiIntegrationTest {
+class HealthControllerTest extends AbstractApiIntegrationTest {
 
     @Test
     void shouldReturnHealthPayload() {

@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This development plan describes how to implement a compact full-stack sample system for testing an architecture browser application. The target system is a **Team Project Tracker** with a React frontend, a Quarkus backend, PostgreSQL persistence, Flyway migrations, JAX-RS REST APIs, and Docker packaging.
+This development plan describes how to implement a compact full-stack sample system for testing an architecture browser application. The target system is a **Team Project Tracker** with an Angular frontend, a Spring Boot backend, PostgreSQL persistence, Flyway migrations, Spring MVC REST APIs, and Docker packaging.
 
 The plan is optimized for iterative implementation, local verification, and clear architectural structure so that the resulting codebase becomes useful both as a working sample and as an input for architecture/code-structure browsing.
 
@@ -20,8 +20,8 @@ The system will support:
 - labels
 - attachments (metadata only)
 - task dependencies
-- React-based browsing and editing flows
-- Quarkus REST APIs
+- Angular-based browsing and editing flows
+- Spring Boot REST APIs
 - JPA/Hibernate persistence
 - Flyway-based schema evolution
 - PostgreSQL runtime
@@ -44,7 +44,7 @@ Out of scope:
 ### 3.1 Backend
 
 - **Java 21**
-- **Quarkus**
+- **Spring Boot**
 - **JAX-RS** for REST resources
 - **Hibernate ORM / JPA** for persistence
 - **Flyway** for database migrations
@@ -53,9 +53,9 @@ Out of scope:
 
 ### 3.2 Frontend
 
-- **React**
+- **Angular**
 - **TypeScript**
-- **Vite** as frontend build tool
+- **Angular CLI** as frontend build tool
 - Standard browser `fetch` or a small API wrapper for backend calls
 
 ### 3.3 Packaging / Runtime
@@ -67,21 +67,21 @@ Out of scope:
 ### 3.4 Testing
 
 - **JUnit** for backend unit/integration tests
-- **React Testing Library / Vitest** for focused frontend tests
+- **Vitest / Angular testing utilities** for focused frontend tests
 - Basic API smoke checks via curl or equivalent local commands
 
 ---
 
 ## 4. Key Choice Rationale
 
-### Quarkus
-Quarkus is a good fit because it provides a modern Java backend stack with strong support for JAX-RS, Hibernate ORM, Flyway integration, container-friendly packaging, and efficient local development.
+### Spring Boot
+Spring Boot is a good fit because it provides a mainstream Java backend stack with strong support for Spring MVC, Hibernate ORM, Flyway integration, container-friendly packaging, and efficient local development.
 
 ### PostgreSQL
 PostgreSQL is a strong default relational database for demonstrating JPA mapping, joins, foreign keys, many-to-many tables, and migration-driven schema setup.
 
-### React + TypeScript
-React with TypeScript gives a clear and modern frontend structure, produces a sufficiently interesting component and API-client graph, and is easy to package into Docker.
+### Angular + TypeScript
+Angular with TypeScript gives a clear and modern frontend structure, produces a sufficiently interesting component and API-client graph, and is easy to package into Docker.
 
 ### Flyway
 Flyway ensures that the schema is explicit, versioned, reproducible, and useful for both local startup and architectural inspection.
@@ -94,7 +94,7 @@ Docker Compose keeps local startup simple and makes runtime/deployment relations
 ## 5. Assumptions
 
 - The primary goal is to create a structurally rich but still compact sample.
-- A monorepo containing `backend/`, `frontend/`, and deployment files is acceptable.
+- A monorepo containing `backend/`, `frontend-angular/`, and deployment files is acceptable.
 - Authentication may be omitted or stubbed.
 - Attachments only need metadata, not binary upload/download handling.
 - Seed data should be included so the application is immediately demonstrable.
@@ -117,7 +117,7 @@ sample-architecture-browser-project/
       db/migration/
     src/test/java/...
     Dockerfile
-  frontend/
+  frontend-angular/
     package.json
     vite.config.ts
     tsconfig.json
@@ -146,7 +146,7 @@ backend/src/main/java/.../
 ### Frontend structure
 
 ```text
-frontend/src/
+frontend-angular/src/
   api/
   components/
     teams/
@@ -217,7 +217,7 @@ Create the monorepo structure and ensure the frontend, backend, and database can
 
 ### Work
 - create root repository layout
-- initialize Quarkus backend project
+- initialize Spring Boot backend project
 - initialize React + TypeScript frontend project with Vite
 - add Dockerfiles for backend and frontend
 - add initial `docker-compose.yml`
@@ -265,7 +265,7 @@ Define the initial domain model and JPA mappings for the core business concepts.
 ### Verification Commands
 ```bash
 cd backend && ./mvnw test
-cd backend && ./mvnw quarkus:dev
+cd backend && ./mvnw spring-boot:run
 ```
 
 ### Expected Outcome
@@ -279,7 +279,7 @@ The backend contains a meaningful domain model with a clear structure and compil
 Make database creation explicit, versioned, and reproducible.
 
 ### Work
-- configure Flyway in Quarkus
+- configure Flyway in Spring Boot
 - add `V1__initial_schema.sql`
 - create tables for Team, User, UserProfile, Project, ProjectDetails, Task
 - add foreign keys, unique constraints, and indexes
@@ -304,13 +304,13 @@ A fresh database is created from Flyway migrations without relying on implicit s
 ## Step 4 — Implement baseline REST API for teams, users, projects, and tasks
 
 ### Goal
-Expose the main application capabilities through JAX-RS resources backed by service logic.
+Expose the main application capabilities through Spring MVC controllers backed by service logic.
 
 ### Work
 - define DTOs for requests/responses
 - create mappers between entities and DTOs
 - implement service layer for core create/read/update operations
-- create JAX-RS resources for:
+- create Spring MVC controllers for:
   - teams
   - users
   - projects
@@ -721,7 +721,7 @@ When complete, the system should provide:
 - a clear backend architecture with resources, services, repositories, and entities
 - a rich JPA model with multiple relationship patterns
 - explicit Flyway-based schema creation and evolution
-- a React frontend with navigable list/detail/edit flows
+- a Angular frontend with navigable list/detail/edit flows
 - a simple Docker-based local runtime
 - a useful sample for testing architecture browsing across code, persistence, APIs, and deployment structure
 
@@ -731,11 +731,11 @@ When complete, the system should provide:
 
 The recommended implementation path is to build a **Team Project Tracker** sample in a monorepo with:
 
-- Quarkus backend
+- Spring Boot backend
 - PostgreSQL database
 - Flyway migrations
 - JAX-RS REST APIs
-- React frontend
+- Angular frontend
 - Docker Compose runtime
 
 The plan is intentionally structured to produce a useful result early, then incrementally expand the richness of relationships and UI behavior. That makes it well suited both for ordinary development and for LLM-assisted step-by-step implementation.

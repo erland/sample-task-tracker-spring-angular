@@ -16,7 +16,7 @@ docker compose up --build
 
 - [ ] Frontend loads at `http://localhost:8081`
 - [ ] API is reachable through the same origin at `http://localhost:8081/api/...`
-- [ ] Quarkus health is reachable through the same origin at `http://localhost:8081/q/health`
+- [ ] Spring Boot health is reachable through the same origin at `http://localhost:8081/q/health`
 
 Example:
 

@@ -236,11 +236,10 @@ Backend runtime values consumed by Spring Boot:
 
 Compatibility note:
 
-- `QUARKUS_HTTP_PORT` is still accepted as a fallback by `application.properties`, but Docker and local development should now prefer `SERVER_PORT`.
 
 ## Notes and caveats
 
-- The backend Docker image is now Spring Boot JAR-based rather than Quarkus `quarkus-app`-based.
+- The backend Docker image is Spring Boot JAR-based and runs via `java -jar`.
 - The Angular Docker image serves a built SPA behind Nginx and proxies `/api` and `/q` through the same origin.
 - Seed data is intended for demo/sample use, not production use.
 - `frontend-react-archived/` is kept only as a historical reference. It is no longer part of the active Docker or development workflow.

@@ -5,13 +5,13 @@ This project is intentionally small, but it is structured to make architectural 
 ## Backend layers
 
 - `api/`
-  - JAX-RS resources, request/response DTOs, error mapping
+  - Spring MVC controllers, request/response DTOs, and global error handling
   - external contract for the frontend
 - `service/`
-  - application rules, orchestration, validation support
+  - application rules, orchestration, and validation support
   - keeps persistence and HTTP concerns separated
 - `repository/`
-  - Panache repositories for aggregate lookup and persistence access
+  - Spring Data JPA repositories for aggregate lookup and persistence access
 - `domain/`
   - JPA entities and relationship rules
 - `bootstrap/`
@@ -19,22 +19,18 @@ This project is intentionally small, but it is structured to make architectural 
 
 ## Frontend layers
 
-- `api/`
-  - HTTP client and typed API access
-- `app/`
-  - top-level routing and shell behavior
+- `core/`
+  - shell, layout, navigation, API client, and shared models
 - `features/`
   - feature-oriented pages and editing flows
-- `components/`
-  - reusable presentational building blocks
-- `types/`
-  - shared API-facing TypeScript models
+- `shared/`
+  - reusable presentational and form building blocks
 
 ## Intentional boundaries
 
-- Backend resources map entities to DTOs through `ApiMapper` instead of exposing JPA entities directly.
-- Backend validation remains in the service layer so HTTP resources stay thin.
-- Frontend pages call the API client rather than constructing fetch requests inline.
+- Backend controllers map entities to DTOs through `ApiMapper` instead of exposing JPA entities directly.
+- Backend validation remains in the service layer so HTTP controllers stay thin.
+- Frontend features call the API client rather than constructing requests inline.
 - Feature pages own page-specific behavior, while shared status/loading/form helpers stay reusable.
 
 ## Demo-oriented choices
