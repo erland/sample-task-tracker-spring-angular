@@ -1,16 +1,25 @@
 package info.isaksson.erland.sampletracker.bootstrap;
 
-import io.quarkus.test.junit.QuarkusTest;
-import io.quarkus.test.junit.TestProfile;
+import info.isaksson.erland.sampletracker.support.AbstractSeededApiIntegrationTest;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasItem;
 
-@QuarkusTest
-@TestProfile(SeedDataTestProfile.class)
-class SeedDataEnabledTest {
+@SpringBootTest(
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = {
+                "sampletracker.seed.enabled=true",
+                "spring.datasource.url=jdbc:h2:mem:sampletracker-seed;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE",
+                "spring.datasource.username=sa",
+                "spring.datasource.password=sa",
+                "spring.datasource.driver-class-name=org.h2.Driver",
+                "spring.flyway.clean-disabled=false"
+        }
+)
+class SeedDataEnabledTest extends AbstractSeededApiIntegrationTest {
 
     @Test
     void shouldExposeMeaningfulSeedDataWhenApplicationStarts() {

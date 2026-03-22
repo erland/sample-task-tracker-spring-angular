@@ -1,16 +1,18 @@
 package info.isaksson.erland.sampletracker.domain;
 
-import io.quarkus.test.junit.QuarkusTest;
-import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@QuarkusTest
+@SpringBootTest
+@ActiveProfiles("test")
 class DomainMappingTest {
 
-    @Inject
+    @Autowired
     EntityManager entityManager;
 
     @Test

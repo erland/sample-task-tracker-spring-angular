@@ -1,17 +1,19 @@
 package info.isaksson.erland.sampletracker.persistence;
 
-import io.quarkus.test.junit.QuarkusTest;
-import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-@QuarkusTest
+@SpringBootTest
+@ActiveProfiles("test")
 class FlywayMigrationTest {
 
-    @Inject
+    @Autowired
     EntityManager entityManager;
 
     @Test

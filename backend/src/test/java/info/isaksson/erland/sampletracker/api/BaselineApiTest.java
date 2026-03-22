@@ -1,8 +1,10 @@
 package info.isaksson.erland.sampletracker.api;
 
-import io.quarkus.test.junit.QuarkusTest;
+import info.isaksson.erland.sampletracker.support.AbstractApiIntegrationTest;
 import io.restassured.path.json.JsonPath;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 import java.util.Map;
@@ -11,8 +13,9 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.hasSize;
 
-@QuarkusTest
-class BaselineApiTest {
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
+class BaselineApiTest extends AbstractApiIntegrationTest {
 
     @Test
     void shouldCreateAndReadBaselineEntitiesThroughRestApi() {

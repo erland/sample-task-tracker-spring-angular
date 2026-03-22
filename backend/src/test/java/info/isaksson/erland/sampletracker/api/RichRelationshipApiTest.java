@@ -1,7 +1,9 @@
 package info.isaksson.erland.sampletracker.api;
 
-import io.quarkus.test.junit.QuarkusTest;
+import info.isaksson.erland.sampletracker.support.AbstractApiIntegrationTest;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 import java.util.Map;
@@ -11,8 +13,9 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasSize;
 
-@QuarkusTest
-class RichRelationshipApiTest {
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
+class RichRelationshipApiTest extends AbstractApiIntegrationTest {
 
     @Test
     void shouldManageLabelsCommentsAttachmentsAndDependencies() {

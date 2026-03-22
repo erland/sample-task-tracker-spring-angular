@@ -1,7 +1,9 @@
 package info.isaksson.erland.sampletracker.api;
 
-import io.quarkus.test.junit.QuarkusTest;
+import info.isaksson.erland.sampletracker.support.AbstractApiIntegrationTest;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 
 import java.util.List;
 import java.util.Map;
@@ -10,8 +12,9 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.is;
 
-@QuarkusTest
-class FocusedQueryApiTest {
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
+class FocusedQueryApiTest extends AbstractApiIntegrationTest {
 
     @Test
     void shouldFilterTasksByProjectId() {
