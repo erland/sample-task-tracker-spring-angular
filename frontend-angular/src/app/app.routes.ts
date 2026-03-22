@@ -6,6 +6,8 @@ import { PlaceholderPageComponent } from './features/placeholder/placeholder-pag
 import { ProjectDetailPageComponent } from './features/projects/project-detail-page.component';
 import { ProjectEditorPageComponent } from './features/projects/project-editor-page.component';
 import { ProjectsPageComponent } from './features/projects/projects-page.component';
+import { TaskEditorPageComponent } from './features/tasks/task-editor-page.component';
+import { TasksPageComponent } from './features/tasks/tasks-page.component';
 import { TeamDetailPageComponent } from './features/teams/team-detail-page.component';
 import { TeamEditorPageComponent } from './features/teams/team-editor-page.component';
 import { TeamsPageComponent } from './features/teams/teams-page.component';
@@ -78,9 +80,17 @@ export const routes: Routes = [
         component: ProjectEditorPageComponent,
         title: 'Project editor | Team Project Tracker'
       },
-      placeholderRoute('tasks', 'Tasks', 'Tasks list page placeholder. Step 9 will migrate list/editor flows before the detailed task view.'),
+      {
+        path: 'tasks',
+        component: TasksPageComponent,
+        title: 'Tasks | Team Project Tracker'
+      },
       placeholderRoute('tasks/:id', 'Task detail', 'Task detail page placeholder. Step 10 will decompose this route into smaller Angular components.'),
-      placeholderRoute('tasks/:id/edit', 'Task editor', 'Task editor page placeholder. Create/edit behavior will be rebuilt with Angular reactive forms.'),
+      {
+        path: 'tasks/:id/edit',
+        component: TaskEditorPageComponent,
+        title: 'Task editor | Team Project Tracker'
+      },
       placeholderRoute('runtime', 'Runtime', 'Runtime page placeholder. This route will be migrated after the main CRUD feature flows are in place.'),
       {
         path: '**',
