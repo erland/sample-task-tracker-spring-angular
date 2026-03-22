@@ -2,7 +2,7 @@
 
 This workspace is the Angular conversion track for the sample task tracker frontend.
 
-Current scope after Step 9:
+Current scope after Step 11:
 
 - Angular workspace created alongside the existing React frontend
 - standalone bootstrap, router, and application shell in place
@@ -30,15 +30,14 @@ Current scope after Step 9:
   - projects list
   - project detail
   - project create/edit with Angular reactive forms
-- Tasks list and editor flows ported:
+- Tasks feature ported with decomposed detail experience:
   - tasks list
   - task create/edit with Angular reactive forms
-  - task detail still pending decomposed Angular rebuild
+  - task detail split into summary, labels, dependencies, comments, and attachments panels
+- Runtime page ported and route parity completed for the Angular shell
 
 Not included yet:
 
-- task detail decomposition
-- Runtime feature page
 - Angular Docker/dev workflow integration
 
 ## Install
@@ -63,4 +62,4 @@ npm run build
 
 ## Angular migration progress
 
-Step 10 is now implemented: the Angular `/tasks/:id` route is rebuilt as a decomposed feature with a task detail store plus separate summary, labels, dependencies, comments, and attachments panels.
+Step 11 is now implemented: the Angular frontend now has a real runtime page and complete route parity with the React frontend.

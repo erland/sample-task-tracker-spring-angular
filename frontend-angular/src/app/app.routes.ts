@@ -2,8 +2,8 @@ import { Routes } from '@angular/router';
 
 import { AppShellComponent } from './core/layout/app-shell.component';
 import { OverviewPageComponent } from './features/overview/overview-page.component';
-import { PlaceholderPageComponent } from './features/placeholder/placeholder-page.component';
 import { ProjectDetailPageComponent } from './features/projects/project-detail-page.component';
+import { RuntimePageComponent } from './features/runtime/runtime-page.component';
 import { ProjectEditorPageComponent } from './features/projects/project-editor-page.component';
 import { ProjectsPageComponent } from './features/projects/projects-page.component';
 import { TaskDetailPageComponent } from './features/tasks/task-detail-page.component';
@@ -16,14 +16,6 @@ import { UserDetailPageComponent } from './features/users/user-detail-page.compo
 import { UserEditorPageComponent } from './features/users/user-editor-page.component';
 import { UsersPageComponent } from './features/users/users-page.component';
 
-function placeholderRoute(path: string, title: string, description: string) {
-  return {
-    path,
-    component: PlaceholderPageComponent,
-    title: `${title} | Team Project Tracker`,
-    data: { title, description }
-  };
-}
 
 export const routes: Routes = [
   {
@@ -96,7 +88,11 @@ export const routes: Routes = [
         component: TaskEditorPageComponent,
         title: 'Task editor | Team Project Tracker'
       },
-      placeholderRoute('runtime', 'Runtime', 'Runtime page placeholder. This route will be migrated after the main CRUD feature flows are in place.'),
+      {
+        path: 'runtime',
+        component: RuntimePageComponent,
+        title: 'Runtime | Team Project Tracker'
+      },
       {
         path: '**',
         redirectTo: ''
