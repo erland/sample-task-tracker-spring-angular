@@ -27,13 +27,13 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      QUARKUS_HTTP_PORT: 8080
+      SERVER_PORT: 8080
       DB_HOST: postgres
       DB_PORT: 5432
       DB_NAME: ${POSTGRES_DB:-sampletracker}
       DB_USERNAME: ${POSTGRES_USER:-sampletracker}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-sampletracker}
-      sampletracker.seed.enabled: "true"
+      SAMPLETRACKER_SEED_ENABLED: "true"
     expose:
       - "8080"
 

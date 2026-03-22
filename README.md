@@ -3,7 +3,7 @@
 This repository contains a compact but relationship-rich sample application intended for **architecture browser** and **code exploration** scenarios.
 It provides a demonstrable full-stack project with:
 
-- a **Quarkus** backend
+- a **Spring Boot** backend
 - an **Angular 21 standalone** frontend
 - **PostgreSQL** persistence
 - **Flyway** migrations
@@ -48,9 +48,9 @@ Implemented so far:
 - **PostgreSQL**
   - database: `sampletracker`
 - **Backend**
-  - Quarkus REST API
+  - Spring Boot REST API
   - Flyway migrations at startup
-  - health endpoints under `/q/health`
+  - Spring Actuator health exposed under `/q/health` for compatibility
 - **Frontend**
   - Angular standalone app built with Angular CLI
   - served by Nginx with same-origin `/api` and `/q` proxying to the backend
@@ -103,7 +103,7 @@ Run:
 
 ```bash
 cd backend
-mvn quarkus:dev
+mvn spring-boot:run
 ```
 
 Useful URLs while running locally:
@@ -170,7 +170,7 @@ cd frontend-angular
 docker build -t sample-task-tracker-frontend .
 ```
 
-The Angular Docker image serves the built application behind Nginx and proxies `/api` and `/q` to the backend container in Docker Compose.
+The Angular Docker image serves the built application behind Nginx and proxies `/api` and `/q` to the Spring Boot backend container in Docker Compose.
 
 ## Demo smoke checks
 
@@ -206,6 +206,15 @@ A short structural guide is provided in:
 (cd backend && mvn clean test package) && (cd frontend-angular && npm install && npm run build && npm run test:run)
 ```
 
+## Backend Docker packaging
+
+```bash
+cd backend
+docker build -t sample-task-tracker-backend .
+```
+
+The backend Docker image now packages the Spring Boot application as an executable JAR and runs it with `java -jar`.
+
 ## Environment variables
 
 Root `.env` values used by Docker Compose:
@@ -215,17 +224,23 @@ Root `.env` values used by Docker Compose:
 - `POSTGRES_PASSWORD`
 - `FRONTEND_PORT`
 
-Backend runtime values consumed by Quarkus:
+Backend runtime values consumed by Spring Boot:
 
-- `QUARKUS_HTTP_PORT`
+- `SERVER_PORT`
 - `DB_HOST`
 - `DB_PORT`
 - `DB_NAME`
 - `DB_USERNAME`
 - `DB_PASSWORD`
+- `SAMPLETRACKER_SEED_ENABLED`
+
+Compatibility note:
+
+- `QUARKUS_HTTP_PORT` is still accepted as a fallback by `application.properties`, but Docker and local development should now prefer `SERVER_PORT`.
 
 ## Notes and caveats
 
+- The backend Docker image is now Spring Boot JAR-based rather than Quarkus `quarkus-app`-based.
 - The Angular Docker image serves a built SPA behind Nginx and proxies `/api` and `/q` through the same origin.
 - Seed data is intended for demo/sample use, not production use.
 - `frontend-react-archived/` is kept only as a historical reference. It is no longer part of the active Docker or development workflow.

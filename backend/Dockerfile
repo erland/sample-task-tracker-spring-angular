@@ -3,10 +3,10 @@ WORKDIR /workspace
 COPY pom.xml ./
 RUN mvn -B -DskipTests dependency:go-offline
 COPY src ./src
-RUN mvn -B -DskipTests package && test -d target/quarkus-app
+RUN mvn -B -DskipTests clean package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /workspace/target/quarkus-app/ ./
+COPY --from=build /workspace/target/*.jar /app/app.jar
 EXPOSE 8080
-CMD ["java", "-jar", "quarkus-run.jar"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
