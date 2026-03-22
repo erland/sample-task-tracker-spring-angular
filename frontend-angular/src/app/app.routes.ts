@@ -3,6 +3,9 @@ import { Routes } from '@angular/router';
 import { AppShellComponent } from './core/layout/app-shell.component';
 import { OverviewPageComponent } from './features/overview/overview-page.component';
 import { PlaceholderPageComponent } from './features/placeholder/placeholder-page.component';
+import { TeamDetailPageComponent } from './features/teams/team-detail-page.component';
+import { TeamEditorPageComponent } from './features/teams/team-editor-page.component';
+import { TeamsPageComponent } from './features/teams/teams-page.component';
 
 function placeholderRoute(path: string, title: string, description: string) {
   return {
@@ -24,9 +27,21 @@ export const routes: Routes = [
         component: OverviewPageComponent,
         title: 'Overview | Team Project Tracker'
       },
-      placeholderRoute('teams', 'Teams', 'Teams list page placeholder. Step 6 will migrate the Teams feature end to end.'),
-      placeholderRoute('teams/:id', 'Team detail', 'Team detail page placeholder. The detail view will be implemented during the Teams migration step.'),
-      placeholderRoute('teams/:id/edit', 'Team editor', 'Team editor page placeholder. Create/edit behavior will be rebuilt with Angular reactive forms.'),
+      {
+        path: 'teams',
+        component: TeamsPageComponent,
+        title: 'Teams | Team Project Tracker'
+      },
+      {
+        path: 'teams/:id',
+        component: TeamDetailPageComponent,
+        title: 'Team detail | Team Project Tracker'
+      },
+      {
+        path: 'teams/:id/edit',
+        component: TeamEditorPageComponent,
+        title: 'Team editor | Team Project Tracker'
+      },
       placeholderRoute('users', 'Users', 'Users list page placeholder. Step 7 will migrate the Users feature end to end.'),
       placeholderRoute('users/:id', 'User detail', 'User detail page placeholder. The detail view will be implemented during the Users migration step.'),
       placeholderRoute('users/:id/edit', 'User editor', 'User editor page placeholder. Create/edit behavior will be rebuilt with Angular reactive forms.'),

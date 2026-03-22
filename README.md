@@ -182,8 +182,8 @@ npm install
 npm start
 ```
 
-At this stage the Angular app is only a placeholder bootstrap used as the migration baseline.
-The real shell, routes, and feature pages are added in later migration steps.
+The Angular conversion workspace now includes the application shell, shared service layer, shared UI helpers, the overview dashboard, and the Teams feature end to end.
+The React frontend is still the reference implementation for the remaining features until later migration steps are completed.
 
 ## Running tests
 
