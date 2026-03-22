@@ -1,0 +1,45 @@
+<section class="section-stack">
+  <div class="hero-panel">
+    <p class="eyebrow">Migration baseline</p>
+    <h3>Angular shell is in place</h3>
+    <p>
+      The Angular app now has the same top-level navigation structure as the React frontend. Feature routes currently use placeholder pages until the actual migration work begins.
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <article class="card nav-card">
+      <h3>What this step adds</h3>
+      <ul class="plain-list">
+        <li>Angular root bootstrap and routing foundation</li>
+        <li>Reusable application shell with sidebar and top bar</li>
+        <li>Route parity skeleton for overview, teams, users, projects, tasks, and runtime</li>
+      </ul>
+    </article>
+
+    <article class="card nav-card">
+      <h3>Next migration focus</h3>
+      <ul class="plain-list">
+        <li>Shared models and API service layer</li>
+        <li>Shared presentational components</li>
+        <li>Overview page parity and first feature migration</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="card-grid">
+    <article class="card nav-card">
+      <h3>Feature routes</h3>
+      <p>Use the sidebar to inspect the route placeholders.</p>
+      <p><a routerLink="/teams" class="text-link">Open Teams placeholder</a></p>
+      <p><a routerLink="/tasks" class="text-link">Open Tasks placeholder</a></p>
+    </article>
+
+    <article class="card nav-card">
+      <h3>Routing approach</h3>
+      <p>
+        The shell uses a single layout route with child routes, matching the React app's overall structure and making it easy to port features incrementally.
+      </p>
+    </article>
+  </div>
+</section>

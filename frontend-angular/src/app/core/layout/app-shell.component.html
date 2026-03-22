@@ -1,0 +1,41 @@
+<div class="layout-shell">
+  <aside class="sidebar">
+    <div class="brand-block">
+      <p class="eyebrow">Angular conversion</p>
+      <h1>Team Project Tracker</h1>
+      <p class="sidebar-copy">
+        Angular workspace for the sample task tracker app. This shell mirrors the React app's top-level layout and route structure.
+      </p>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Primary navigation">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="nav-link-active"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          class="nav-link"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <div class="content-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Step 2</p>
+        <h2 class="topbar-title">Angular application shell</h2>
+      </div>
+      <div class="topbar-meta">
+        <span>Angular 21 standalone</span>
+        <span>Route skeleton + shared layout</span>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
