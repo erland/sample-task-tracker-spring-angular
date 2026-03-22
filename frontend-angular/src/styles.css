@@ -187,3 +187,89 @@ code {
     padding-inline: 1.25rem;
   }
 }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.page-header h2,
+.page-header p,
+.breadcrumbs,
+.muted-text,
+.linked-list,
+.form-actions {
+  margin-top: 0;
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.breadcrumb-separator {
+  color: #94a3b8;
+}
+
+.subtle-link {
+  font-weight: 600;
+}
+
+.muted-text {
+  color: #64748b;
+}
+
+.status-message-error {
+  border-color: #fecaca;
+  background: #fff1f2;
+}
+
+.status-message-success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+}
+
+.bullet-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.linked-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.card-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
