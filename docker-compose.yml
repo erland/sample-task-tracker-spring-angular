@@ -55,5 +55,22 @@ services:
       retries: 5
       start_period: 10s
 
+  frontend-angular:
+    profiles: ["angular"]
+    build:
+      context: ./frontend-angular
+    container_name: sample-tracker-frontend-angular
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${ANGULAR_FRONTEND_PORT:-8082}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
 volumes:
   postgres-data:

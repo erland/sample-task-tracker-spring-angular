@@ -39,7 +39,7 @@ Implemented so far:
 - startup seed data for a meaningful initial environment
 - frontend shell, navigation, list/detail views, and editing flows
 - focused backend/frontend tests from the earlier steps
-- Docker packaging for PostgreSQL, backend, and frontend
+- Docker packaging for PostgreSQL, backend, React frontend, and Angular frontend
 
 ## Runtime architecture
 
@@ -51,17 +51,21 @@ Implemented so far:
   - Quarkus REST API
   - Flyway migrations at startup
   - health endpoints under `/q/health`
-- **Frontend**
+- **Frontend (React)**
   - Vite-built React app served by Nginx
   - built against `VITE_API_BASE_URL` (Docker/demo default: `/api`)
+- **Frontend (Angular)**
+  - Angular standalone app built with Angular CLI
+  - served by Nginx with same-origin `/api` and `/q` proxying to the backend
 
 ### Default URLs
 
 When started with Docker Compose:
 
-- Frontend + API: `http://localhost:8081`
-- Same-origin API root: `http://localhost:8081/api`
-- Same-origin backend health: `http://localhost:8081/q/health`
+- React frontend + API: `http://localhost:8081`
+- Angular frontend + API: `http://localhost:8082` when the Angular Docker profile is enabled
+- Same-origin API root: `http://localhost:8081/api` or `http://localhost:8082/api`
+- Same-origin backend health: `http://localhost:8081/q/health` or `http://localhost:8082/q/health`
 - PostgreSQL: `localhost:5432`
 
 ## Demo readiness
@@ -95,24 +99,35 @@ The seeded data gives you:
 cp .env.example .env
 ```
 
-### 2. Build and start the full stack
+### 2. Build and start the default stack (React frontend)
 
 ```bash
 docker compose up --build
 ```
 
-### 3. Open the application
+### 3. Open the default application
 
-- Frontend + API: `http://localhost:8081`
+- React frontend + API: `http://localhost:8081`
 - Same-origin API: `http://localhost:8081/api`
 
-### 4. Stop everything
+### 4. Start the Angular Docker frontend as well
+
+```bash
+docker compose --profile angular up --build
+```
+
+Open:
+
+- Angular frontend + API: `http://localhost:8082`
+- Same-origin API: `http://localhost:8082/api`
+
+### 5. Stop everything
 
 ```bash
 docker compose down
 ```
 
-### 5. Reset database and reseed from scratch
+### 6. Reset database and reseed from scratch
 
 ```bash
 docker compose down -v
@@ -182,7 +197,17 @@ npm install
 npm start
 ```
 
-The Angular conversion workspace now includes the application shell, shared service layer, shared UI helpers, the overview dashboard, the Teams/Users/Projects features end to end, the full Tasks feature including the decomposed detail page, the Runtime page, and a focused Angular unit-test safety net around shared helpers and the task detail store.
+The Angular dev server now uses `proxy.conf.json` so the browser can call `/api` and `/q` against a backend running on `http://localhost:8080` without changing the frontend code.
+
+If you want the Angular dev server reachable from other machines on your network or from a containerized dev shell, run:
+
+```bash
+cd frontend-angular
+npm install
+npm run start:host
+```
+
+The Angular conversion workspace now includes the application shell, shared service layer, shared UI helpers, the overview dashboard, the Teams/Users/Projects features end to end, the full Tasks feature including the decomposed detail page, the Runtime page, a focused Angular unit-test safety net, and Docker packaging that serves the Angular build through Nginx with same-origin `/api` routing.
 The React frontend is still kept alongside Angular as the reference implementation until the final cleanup and dev-environment transition steps are completed.
 
 ## Running tests
@@ -219,6 +244,15 @@ npm run test:run
 ```
 
 The Angular test baseline focuses on the shared helper layer and the decomposed task detail orchestration logic first, so future refactors have a small but useful safety net.
+
+## Angular frontend Docker build
+
+```bash
+cd frontend-angular
+docker build -t sample-task-tracker-frontend-angular .
+```
+
+The Angular Docker image serves the built application behind Nginx and proxies `/api` and `/q` to the backend container in Docker Compose.
 
 ## Demo smoke checks
 
