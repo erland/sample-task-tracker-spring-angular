@@ -1,8 +1,8 @@
 # Angular frontend workspace
 
-This workspace is the Angular conversion track for the sample task tracker frontend.
+This workspace is now the primary frontend for the sample task tracker application.
 
-Current scope after Step 13:
+Current scope after Step 14:
 
 - Angular workspace created alongside the existing React frontend
 - standalone bootstrap, router, and application shell in place
@@ -41,7 +41,7 @@ Current scope after Step 13:
   - submit-state helper tests
   - task detail store tests
 
-Included in Step 13:
+Included in Steps 13–14:
 
 - Angular dev-server proxy configuration for `/api` and `/q`
 - Angular Docker image for Nginx-based same-origin serving
@@ -100,15 +100,15 @@ npm run start:host
 
 ## Docker workflow
 
-Build and start the backend, database, and Angular frontend together with the optional Compose profile:
+Build and start the database, backend, and Angular frontend with the default Compose stack:
 
 ```bash
-docker compose --profile angular up --build
+docker compose up --build
 ```
 
-This keeps the React frontend on `http://localhost:8081` and brings the Angular frontend up on `http://localhost:8082`.
+The Angular frontend is now the default UI on `http://localhost:8081`.
 
-The Angular Docker image serves the built app through Nginx and proxies `/api` and `/q` to the backend container, so the browser still talks to a same-origin frontend endpoint.
+The Angular Docker image serves the built app through Nginx and proxies `/api` and `/q` to the backend container, so the browser talks to a same-origin frontend endpoint.
 
 ## Build outputs
 
@@ -117,3 +117,8 @@ The Angular production build uses the Angular CLI application builder and writes
 ## Angular migration progress
 
 Step 13 is now implemented: the Angular frontend has both a local dev proxy path and a Docker/Nginx runtime path, while React remains available in parallel for comparison during the migration.
+
+
+## Final migration status
+
+Step 14 is now implemented: Angular is the active frontend, Docker and documentation default to Angular, and the previous React app has been retired into `frontend-react-archived/` for reference only.
