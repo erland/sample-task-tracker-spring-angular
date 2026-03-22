@@ -5,10 +5,12 @@ import info.isaksson.erland.sampletracker.api.dto.ProjectResponse;
 import info.isaksson.erland.sampletracker.api.mapper.ApiMapper;
 import info.isaksson.erland.sampletracker.service.ProjectService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Validated
 @RestController
 @RequestMapping(path = "/api/projects", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProjectController {
@@ -35,7 +38,7 @@ public class ProjectController {
     }
 
     @GetMapping("/{id}")
-    public ProjectResponse get(@PathVariable("id") Long id) {
+    public ProjectResponse get(@PathVariable("id") @Positive Long id) {
         return apiMapper.toProjectResponse(projectService.getById(id));
     }
 
@@ -46,7 +49,7 @@ public class ProjectController {
     }
 
     @PutMapping(path = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ProjectResponse update(@PathVariable("id") Long id, @Valid @RequestBody ProjectRequest request) {
+    public ProjectResponse update(@PathVariable("id") @Positive Long id, @Valid @RequestBody ProjectRequest request) {
         return apiMapper.toProjectResponse(projectService.update(id, request));
     }
 }

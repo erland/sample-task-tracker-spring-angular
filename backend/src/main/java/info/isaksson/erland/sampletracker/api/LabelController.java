@@ -5,16 +5,19 @@ import info.isaksson.erland.sampletracker.api.dto.LabelResponse;
 import info.isaksson.erland.sampletracker.api.mapper.ApiMapper;
 import info.isaksson.erland.sampletracker.service.LabelService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Validated
 @RestController
 @RequestMapping(path = "/api/labels", produces = MediaType.APPLICATION_JSON_VALUE)
 public class LabelController {

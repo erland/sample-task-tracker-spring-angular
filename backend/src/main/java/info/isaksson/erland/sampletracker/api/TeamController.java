@@ -5,10 +5,12 @@ import info.isaksson.erland.sampletracker.api.dto.TeamResponse;
 import info.isaksson.erland.sampletracker.api.mapper.ApiMapper;
 import info.isaksson.erland.sampletracker.service.TeamService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Validated
 @RestController
 @RequestMapping(path = "/api/teams", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TeamController {
@@ -35,7 +38,7 @@ public class TeamController {
     }
 
     @GetMapping("/{id}")
-    public TeamResponse get(@PathVariable("id") Long id) {
+    public TeamResponse get(@PathVariable("id") @Positive Long id) {
         return apiMapper.toTeamResponse(teamService.getById(id));
     }
 
@@ -46,7 +49,7 @@ public class TeamController {
     }
 
     @PutMapping(path = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public TeamResponse update(@PathVariable("id") Long id, @Valid @RequestBody TeamRequest request) {
+    public TeamResponse update(@PathVariable("id") @Positive Long id, @Valid @RequestBody TeamRequest request) {
         return apiMapper.toTeamResponse(teamService.update(id, request));
     }
 }
