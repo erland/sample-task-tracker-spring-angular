@@ -187,31 +187,13 @@ export class TaskEditorPageComponent implements OnInit {
 
     this.loading.set(true);
 
-    const request$ = this.isCreate()
-      ? forkJoin({ projects: this.api.fetchProjects() })
-      : forkJoin({ projects: this.api.fetchProjects(), task: this.api.fetchTask(this.taskId()) });
+    if (this.isCreate()) {
+      forkJoin({ projects: this.api.fetchProjects() }).subscribe({
+        next: (result) => {
+          this.projects.set(result.projects);
 
-    request$.subscribe({
-      next: (result) => {
-        this.projects.set(result.projects);
-        const existingTask = 'task' in result ? result.task ?? null : null;
-        this.task.set(existingTask);
-
-        const defaultProjectId = result.projects[0]?.id ?? 0;
-
-        if (existingTask) {
-          this.form.reset({
-            title: existingTask.title,
-            description: existingTask.description ?? '',
-            priority: existingTask.priority,
-            status: existingTask.status,
-            dueDate: existingTask.dueDate,
-            effortEstimateHours: existingTask.effortEstimateHours,
-            projectId: existingTask.project.id,
-            assigneeId: existingTask.assignee?.id ?? null
-          });
-          this.ensureAssigneeInProject(existingTask.project.id, existingTask.assignee?.id ?? null);
-        } else {
+          const defaultProjectId = result.projects[0]?.id ?? 0;
+          this.task.set(null);
           this.form.reset({
             title: '',
             description: '',
@@ -222,7 +204,35 @@ export class TaskEditorPageComponent implements OnInit {
             projectId: defaultProjectId,
             assigneeId: null
           });
+
+          this.loading.set(false);
+        },
+        error: (error: { message?: string }) => {
+          this.loadError.set(error.message ?? 'Could not load task editor.');
+          this.loading.set(false);
         }
+      });
+
+      return;
+    }
+
+    forkJoin({ projects: this.api.fetchProjects(), task: this.api.fetchTask(this.taskId()) }).subscribe({
+      next: (result) => {
+        this.projects.set(result.projects);
+        const existingTask = result.task;
+        this.task.set(existingTask);
+
+        this.form.reset({
+          title: existingTask.title,
+          description: existingTask.description ?? '',
+          priority: existingTask.priority,
+          status: existingTask.status,
+          dueDate: existingTask.dueDate,
+          effortEstimateHours: existingTask.effortEstimateHours,
+          projectId: existingTask.project.id,
+          assigneeId: existingTask.assignee?.id ?? null
+        });
+        this.ensureAssigneeInProject(existingTask.project.id, existingTask.assignee?.id ?? null);
 
         this.loading.set(false);
       },

@@ -173,34 +173,13 @@ export class UserEditorPageComponent implements OnInit {
 
     this.loading.set(true);
 
-    const request$ = this.isCreate()
-      ? forkJoin({ teams: this.api.fetchTeams() })
-      : forkJoin({ teams: this.api.fetchTeams(), user: this.api.fetchUser(this.userId()) });
+    if (this.isCreate()) {
+      forkJoin({ teams: this.api.fetchTeams() }).subscribe({
+        next: (result) => {
+          this.teams.set(result.teams);
+          this.user.set(null);
 
-    request$.subscribe({
-      next: (result) => {
-        this.teams.set(result.teams);
-        this.user.set('user' in result ? result.user ?? null : null);
-
-        const defaultTeamId = result.teams[0]?.id ?? 0;
-        const existingUser = 'user' in result ? result.user : null;
-
-        if (existingUser) {
-          this.form.reset({
-            displayName: existingUser.displayName,
-            username: existingUser.username,
-            email: existingUser.email,
-            status: existingUser.status,
-            teamId: existingUser.team.id,
-            profile: {
-              jobTitle: existingUser.profile.jobTitle ?? '',
-              location: existingUser.profile.location ?? '',
-              phoneNumber: existingUser.profile.phoneNumber ?? '',
-              bio: existingUser.profile.bio ?? '',
-              avatarReference: existingUser.profile.avatarReference ?? ''
-            }
-          });
-        } else {
+          const defaultTeamId = result.teams[0]?.id ?? 0;
           this.form.reset({
             displayName: '',
             username: '',
@@ -215,7 +194,38 @@ export class UserEditorPageComponent implements OnInit {
               avatarReference: ''
             }
           });
+
+          this.loading.set(false);
+        },
+        error: (error: { message?: string }) => {
+          this.loadError.set(error.message ?? 'Could not load editor data.');
+          this.loading.set(false);
         }
+      });
+
+      return;
+    }
+
+    forkJoin({ teams: this.api.fetchTeams(), user: this.api.fetchUser(this.userId()) }).subscribe({
+      next: (result) => {
+        this.teams.set(result.teams);
+        const existingUser = result.user;
+        this.user.set(existingUser);
+
+        this.form.reset({
+          displayName: existingUser.displayName,
+          username: existingUser.username,
+          email: existingUser.email,
+          status: existingUser.status,
+          teamId: existingUser.team.id,
+          profile: {
+            jobTitle: existingUser.profile.jobTitle ?? '',
+            location: existingUser.profile.location ?? '',
+            phoneNumber: existingUser.profile.phoneNumber ?? '',
+            bio: existingUser.profile.bio ?? '',
+            avatarReference: existingUser.profile.avatarReference ?? ''
+          }
+        });
 
         this.loading.set(false);
       },
